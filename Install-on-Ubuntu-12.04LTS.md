@@ -33,8 +33,8 @@
 % vi /etc/php5/fpm/php.ini  
   
 // Add  
-`extension=php_mapscript.so  `
-`extension=apc.so ` 
+`extension=php_mapscript.so`  
+`extension=apc.so`   
 
 // Clone GC2  
 % cd /var/www/  
