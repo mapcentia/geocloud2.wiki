@@ -7,18 +7,18 @@
 % vi /root/.vimrc
 
 // add  
-set term=linux
+`set term=linux`  
 
 // Add sources to apt-get  
 % vi /etc/apt/sources.list
 
 // Add this line  
-deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu precise main
+`deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu precise main`
 
 // Change  
-deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main  
+`deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main`  
 // To  
-deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse  
+`deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse`  
   
 % apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 314DF160  
   
@@ -33,8 +33,8 @@ deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse
 % vi /etc/php5/fpm/php.ini  
   
 // Add  
-extension=php_mapscript.so  
-extension=apc.so  
+`extension=php_mapscript.so  `
+`extension=apc.so ` 
 
 // Clone GC2  
 % cd /var/www/  
@@ -47,27 +47,84 @@ extension=apc.so
 % vi /etc/php5/fpm/pool.d/www.conf  
 
 // Delete line  
-listen = 127.0.0.1:9000  
+`listen = 127.0.0.1:9000 `  
 // Add line  
-listen = /tmp/php5-fpm.sock  
+`listen = /tmp/php5-fpm.sock `  
 
 % vi /etc/apache2/sites-enabled/gc2.mapcentia.com  
 //add
-<pre>  
-<VirtualHost *:80>  
-   ServerName gc2.mapcentia.com  
-   DocumentRoot /var/www/geocloud2  
-   CustomLog /var/log/apache2/gc2.mapcentia.com.log combined  
-   <FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">  
-        ExpiresDefault "access plus 2 day"  
-   </FilesMatch>  
-   FileETag none  
-  Options -Indexes  
-   <IfModule mod_fastcgi.c>  
-        AddHandler php5-fcgi .php  
-        Action php5-fcgi /php5-fcgi  
-        Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi  
-        FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000  
-   </IfModule>  
-</VirtualHost>  
+<pre>
+&lt;VirtualHost *:80&gt;
+   ServerName us1.mapcentia.com
+   DocumentRoot /var/www/geocloud2
+   CustomLog /var/log/apache2/us1.mapcentia.com.log combined
+   &lt;FilesMatch &quot;.(ico|jpg|jpeg|png|gif|js|css|swf)$&quot;&gt;
+        ExpiresDefault &quot;access plus 2 day&quot;
+   &lt;/FilesMatch&gt;
+   FileETag none
+  Options -Indexes 
+   &lt;IfModule mod_fastcgi.c&gt;
+        AddHandler php5-fcgi .php
+        Action php5-fcgi /php5-fcgi
+        Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi
+        FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000
+   &lt;/IfModule&gt;
+&lt;/VirtualHost&gt;  
 </pre>
+
+// Copy configurations files
+% cp /var/www/geocloud2/app/conf/App.php.dist /var/www/geocloud2/app/conf/App.php  
+% cp /var/www/geocloud2/app/conf/Connection.php.dist /var/www/geocloud2/app/conf/Connection.php  
+% cp /var/www/geocloud2/app/conf/hosts.php.dist /var/www/geocloud2/app/conf/hosts.php   
+
+% vi /etc/postgresql/9.1/main/pg_hba.conf  
+// Change section
+<pre>
+# Database administrative login by Unix domain socket  
+local   all         postgres                         trust  
+local   all         root                             trust  
+
+# TYPE  DATABASE    USER        CIDR-ADDRESS          METHOD  
+  
+# "local" is for Unix domain socket connections only  
+local   all         all                              trust  
+# IPv4 local connections:  
+host    all         all         127.0.0.1/32         trust  
+# IPv6 local connections:  
+host    all         all         ::1/128               md5 
+</pre> 
+
+% service postgresql restart  
+
+% createdb template_geocloud -T template0 -E UTF8 -l en_US.UTF-8 -U postgres   
+% psql template_geocloud -c "create extension postgis" -U postgres  
+% psql template_geocloud -c "create extension pgcrypto" -U postgres    
+% createdb mapcentia -U postgres
+
+// Connect with psql and create user table  
+% psql mapcentia -U postgres  
+<pre>
+CREATE TABLE users
+(
+  screenname character varying(255),
+  pw character varying(255),
+  email character varying(255),
+  zone character varying,
+  created timestamp with time zone DEFAULT ('now'::text)::timestamp(0) with time zone 
+)
+</pre>
+
+// Make dirs writeable for apache
+% chown www-data:www-data /var/www/geocloud2/app/tmp/   
+% chown www-data:www-data /var/www/geocloud2/app/wms/mapfiles/  
+% chown www-data:www-data /var/www/geocloud2/app/wms/cfgfiles/  
+
+// Call this URL in your browser
+http://[myserver]/install/dbs.php  
+
+// And install GC2 in the "template_geocloud" database  
+
+
+% service apache2 restart  
+% service php5-fpm restart  
+
