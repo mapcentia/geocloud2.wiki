@@ -72,7 +72,7 @@
 &lt;/VirtualHost&gt;  
 </pre>
 
-// Copy configurations files
+// Copy configurations files  
 % cp /var/www/geocloud2/app/conf/App.php.dist /var/www/geocloud2/app/conf/App.php  
 % cp /var/www/geocloud2/app/conf/Connection.php.dist /var/www/geocloud2/app/conf/Connection.php  
 % cp /var/www/geocloud2/app/conf/hosts.php.dist /var/www/geocloud2/app/conf/hosts.php   
@@ -114,7 +114,7 @@ CREATE TABLE users
 )
 </pre>
 
-// Make dirs writeable for apache
+// Make dirs writeable for apache  
 % chown www-data:www-data /var/www/geocloud2/app/tmp/   
 % chown www-data:www-data /var/www/geocloud2/app/wms/mapfiles/  
 % chown www-data:www-data /var/www/geocloud2/app/wms/cfgfiles/  
