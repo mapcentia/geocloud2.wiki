@@ -1,15 +1,15 @@
 // This is an step-by-step install howto for Ubuntu 12.04LTS. Vim (vi) commands can be change to what ever editor you like.
 
-//Start
+//Start  
 % sudo su
 
-// Optinal. Make vi behave
+// Optinal. Make vi behave  
 % vi /root/.vimrc
 
-// add
+// add  
 set term=linux
 
-// Add sources to apt-get
+// Add sources to apt-get  
 % vi /etc/apt/sources.list
 
 // Add this line
