@@ -51,25 +51,23 @@
 // Add line  
 `listen = /tmp/php5-fpm.sock `  
 
-% vi /etc/apache2/sites-enabled/gc2.mapcentia.com  
+// Change the default virtual host.   
+% vi vi /etc/apache2/sites-enabled/000-default    
 //add
 <pre>
 &lt;VirtualHost *:80&gt;
-   ServerName us1.mapcentia.com
-   DocumentRoot /var/www/geocloud2
-   CustomLog /var/log/apache2/us1.mapcentia.com.log combined
+   DocumentRoot /var/www/geocloud2/public
    &lt;FilesMatch &quot;.(ico|jpg|jpeg|png|gif|js|css|swf)$&quot;&gt;
         ExpiresDefault &quot;access plus 2 day&quot;
    &lt;/FilesMatch&gt;
    FileETag none
-  Options -Indexes 
    &lt;IfModule mod_fastcgi.c&gt;
         AddHandler php5-fcgi .php
         Action php5-fcgi /php5-fcgi
         Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi
         FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000
    &lt;/IfModule&gt;
-&lt;/VirtualHost&gt;  
+&lt;/VirtualHost&gt;
 </pre>
 
 // Copy configurations files  
