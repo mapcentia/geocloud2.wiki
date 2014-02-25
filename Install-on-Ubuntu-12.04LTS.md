@@ -16,7 +16,7 @@ set term=linux
 deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu precise main
 
 // Change  
-deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main
+deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main  
 // To  
 deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse  
   
@@ -32,9 +32,9 @@ deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse
 // Setup PHP  
 % vi /etc/php5/fpm/php.ini  
   
-// Add 
-extension=php_mapscript.so
-extension=apc.so
+// Add  
+extension=php_mapscript.so  
+extension=apc.so  
 
 // Clone GC2  
 % cd /var/www/  
@@ -46,7 +46,28 @@ extension=apc.so
   
 % vi /etc/php5/fpm/pool.d/www.conf  
 
-// Delete line
+// Delete line  
 listen = 127.0.0.1:9000  
 // Add line  
 listen = /tmp/php5-fpm.sock  
+
+% vi /etc/apache2/sites-enabled/gc2.mapcentia.com  
+//add
+<pre>  
+<VirtualHost *:80>  
+   ServerName gc2.mapcentia.com  
+   DocumentRoot /var/www/geocloud2  
+   CustomLog /var/log/apache2/gc2.mapcentia.com.log combined  
+   <FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">  
+        ExpiresDefault "access plus 2 day"  
+   </FilesMatch>  
+   FileETag none  
+  Options -Indexes  
+   <IfModule mod_fastcgi.c>  
+        AddHandler php5-fcgi .php  
+        Action php5-fcgi /php5-fcgi  
+        Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi  
+        FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000  
+   </IfModule>  
+</VirtualHost>  
+</pre>
