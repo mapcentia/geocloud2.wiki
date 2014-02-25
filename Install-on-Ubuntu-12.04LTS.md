@@ -40,9 +40,9 @@
 % cd /var/www/  
 % git clone https://github.com/mapcentia/geocloud2.git  
 
-// Optional. APC page in web root
-% cp /usr/share/doc/php-apc/apc.php.gz /var/www/geocloud2/public/ 
-% gunzip /var/www/geocloud2/public/apc.php.gz 
+// Optional. APC page in web root  
+% cp /usr/share/doc/php-apc/apc.php.gz /var/www/geocloud2/public/  
+% gunzip /var/www/geocloud2/public/apc.php.gz  
   
 % vi /etc/php5/fpm/pool.d/www.conf  
 
