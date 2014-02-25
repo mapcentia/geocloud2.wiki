@@ -119,12 +119,26 @@ CREATE TABLE users
 % chown www-data:www-data /var/www/geocloud2/app/wms/mapfiles/  
 % chown www-data:www-data /var/www/geocloud2/app/wms/cfgfiles/  
 
-// Call this URL in your browser
+// Call this URL in your browser  
 http://[myserver]/install/dbs.php  
 
 // And install GC2 in the "template_geocloud" database  
 
+% vi /usr/share/proj/epsg  
+// Add  
+`<900913>      +proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +no_defs <>`
 
+//Install OpenJDK  
+% apt-get install java7-runtime-headless  
+// Fix the install  
+% apt-get -f install   
+
+// Get and install Elasticsearch (Check what version is newest)  
+% wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-0.90.10.deb  
+% dpkg -i elasticsearch-0.90.10.deb
+
+// Restart the services, so you are sure they are running
 % service apache2 restart  
-% service php5-fpm restart  
-
+% service php5-fpm restart
+% service elasticsearch restart  
+% service postgresql restart  
