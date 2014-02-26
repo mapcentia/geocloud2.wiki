@@ -137,7 +137,7 @@ http://[myserver]/install/dbs.php
 % wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-0.90.10.deb  
 % dpkg -i elasticsearch-0.90.10.deb
 
-// Restart the services, so you are sure they are running
+// Restart the services, so you are sure they are running  
 % service apache2 restart  
 % service php5-fpm restart
 % service elasticsearch restart  
