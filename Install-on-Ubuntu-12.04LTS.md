@@ -55,7 +55,7 @@
 
 // Change the default virtual host.   
 % vi vi /etc/apache2/sites-enabled/000-default    
-//add
+//Delete all and add
 <pre>
 &lt;VirtualHost *:80&gt;
    DocumentRoot /var/www/geocloud2/public
