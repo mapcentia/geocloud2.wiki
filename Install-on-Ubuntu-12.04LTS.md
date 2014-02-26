@@ -139,6 +139,6 @@ http://[myserver]/install/dbs.php
 
 // Restart the services, so you are sure they are running  
 % service apache2 restart  
-% service php5-fpm restart
+% service php5-fpm restart  
 % service elasticsearch restart  
 % service postgresql restart  
