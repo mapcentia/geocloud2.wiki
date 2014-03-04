@@ -77,7 +77,9 @@
 % cp /var/www/geocloud2/app/conf/Connection.php.dist /var/www/geocloud2/app/conf/Connection.php  
 % cp /var/www/geocloud2/app/conf/hosts.php.dist /var/www/geocloud2/app/conf/hosts.php   
 
-% service apache2 restart  
+// Restart Apache and PHP
+% service apache2 restart
+% service php5-fpm restart
   
 % vi /etc/postgresql/9.1/main/pg_hba.conf  
 // Change section
