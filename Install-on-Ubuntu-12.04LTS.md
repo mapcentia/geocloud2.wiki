@@ -111,7 +111,7 @@ CREATE TABLE users
   email character varying(255),
   zone character varying,
   created timestamp with time zone DEFAULT ('now'::text)::timestamp(0) with time zone 
-)
+);
 </pre>
 
 // Make dirs writeable for apache  
