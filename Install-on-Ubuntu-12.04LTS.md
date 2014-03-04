@@ -77,7 +77,7 @@
 % cp /var/www/geocloud2/app/conf/Connection.php.dist /var/www/geocloud2/app/conf/Connection.php  
 % cp /var/www/geocloud2/app/conf/hosts.php.dist /var/www/geocloud2/app/conf/hosts.php   
 
-// Restart Apache and PHP
+// Restart Apache and PHP  
 % service apache2 restart
 % service php5-fpm restart
   
