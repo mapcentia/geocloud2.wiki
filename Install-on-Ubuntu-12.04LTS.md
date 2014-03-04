@@ -54,7 +54,7 @@
 `listen = /tmp/php5-fpm.sock `  
 
 // Change the default virtual host.   
-% vi vi /etc/apache2/sites-enabled/000-default    
+% vi /etc/apache2/sites-enabled/000-default    
 //Delete all and add
 <pre>
 &lt;VirtualHost *:80&gt;
