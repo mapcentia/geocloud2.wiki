@@ -72,7 +72,7 @@
    &lt;IfModule mod_python.c&gt;  
         AddHandler python-program .py  
         PythonHandler TileCache.Service  
-        PythonPath "['/mnt/hgfs/Documents/www/geocloud2/public/cgi'] + sys.path"  
+        PythonPath "['/var/www/geocloud2/public/cgi'] + sys.path"  
    &lt;/IfModule&gt;  
 &lt;/VirtualHost&gt;
 </pre>
