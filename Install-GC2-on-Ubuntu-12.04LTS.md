@@ -143,6 +143,14 @@ http://[myserver]/install/dbs.php
 // Fix the install  
 % apt-get -f install   
 
+//Install Oracle JDK    
+% add-apt-repository ppa:webupd8team/java  
+% apt-get install oracle-jdk7-installer   
+% vi /etc/environment  
+
+//Add  
+`JAVA_HOME=/usr/lib/jvm/java-7-oracle`  
+  
 // Get and install Elasticsearch (Check what version is newest)  
 % wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.0.1.deb  
 % dpkg -i elasticsearch-1.0.1.deb  
