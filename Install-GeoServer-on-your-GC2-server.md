@@ -10,7 +10,7 @@
 `JAVA_HOME=/usr/lib/jvm/java-7-oracle`  
 `TOMCAT7_Security=no`  
   
-% vi /usr/share/tomcat7-admin/manager/WEB-INF/web.xm
+% vi /usr/share/tomcat7-admin/manager/WEB-INF/web.xm  
 //Change these to a bit higher number. The GeoServer file size is just above 50mb  
 `<max-file-size>52428800</max-file-size>`  
 `<max-request-size>52428800</max-request-size>`  
@@ -25,11 +25,11 @@
   
 % service tomcat7 restart
   
-// Get Web Archive (war file) from  http://geoserver.org/display/GEOS/Stable  
+// Get Web Archive (WAR file) from  http://geoserver.org/display/GEOS/Stable  
 // Call this in a web browser   
 http://[your_server_address]:8080/manager/html
   
-// From the gui click: "Select WAR file to upload"  
+// From the gui click: "Select WAR file to upload" and find the *.war file inside the downloaded package.  
   
 // Call your newly installed GeoServer  
 http://[your_server_address]::8080/geoserver/web/  
