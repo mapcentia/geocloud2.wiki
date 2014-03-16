@@ -1,4 +1,4 @@
-// This is an step-by-step install howto for Ubuntu 12.04LTS. Vim (vi) commands can be change to what ever editor you like.  
+// This is an step-by-step install howto for Ubuntu 12.04LTS. Vim (vi) commands can be changed to whatever editor you like.  
 // Lines starts with % are commands, which you run (without %).   
 // `Line or block` codes are what you add/change in configuration files.   
 
@@ -138,7 +138,7 @@ http://[myserver]/install/dbs.php
 // Add  
 `<900913>      +proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +no_defs <>`  
   
-// You can choose between two Java JDKs: Orcale JDK and OpenJDK  
+// You can choose between two Java JDKs: Oracle JDK and OpenJDK  
 //OPTION 1: Oracle JDK *recommended*  
 % add-apt-repository ppa:webupd8team/java  
 % apt-get install oracle-jdk7-installer   
@@ -150,7 +150,7 @@ http://[myserver]/install/dbs.php
 % apt-get install java7-runtime-headless  
 % apt-get -f install   
    
-// Get and install Elasticsearch (Check what version is newest)  
+// Get and install Elasticsearch (Check which version is newest)  
 % wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.0.1.deb  
 % dpkg -i elasticsearch-1.0.1.deb  
 % update-rc.d elasticsearch defaults 95 10  
