@@ -160,3 +160,14 @@ http://[myserver]/install/dbs.php
 % service php5-fpm restart  
 % service elasticsearch restart  
 % service postgresql restart  
+
+// You can password protect the access to the signup page, so everybody can't create new data bases  
+// 'username' is the wanted user name  
+% htpasswd -c /var/www/geocloud2/app/conf/apasswords username   
+% vi /var/www/geocloud2/public/user/signup/.htaccess
+
+// Add (remember to change 'username')
+<pre>AuthType Basic  
+AuthName "Restricted Access"  
+AuthUserFile /var/www/geocloud2/app/conf/apasswords  
+Require user username</pre>   
