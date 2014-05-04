@@ -32,4 +32,4 @@ http://[your_server_address]:8080/manager/html
 // From the gui click: "Select WAR file to upload" and find the *.war file inside the downloaded package.  
   
 // Call your newly installed GeoServer  
-http://[your_server_address]::8080/geoserver/web/  
+http://[your_server_address]:8080/geoserver/web/  
