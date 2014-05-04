@@ -141,6 +141,7 @@ http://[myserver]/install/dbs.php
 // You can choose between two Java JDKs: Oracle JDK and OpenJDK  
 //OPTION 1: Oracle JDK *recommended*  
 % add-apt-repository ppa:webupd8team/java  
+% apt-get update   
 % apt-get install oracle-jdk7-installer   
 % vi /etc/environment  
 //Add  
