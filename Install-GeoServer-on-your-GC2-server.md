@@ -10,7 +10,7 @@
 `JAVA_HOME=/usr/lib/jvm/java-7-oracle`  
 `TOMCAT7_Security=no`  
   
-% vi /usr/share/tomcat7-admin/manager/WEB-INF/web.xm  
+% vi /usr/share/tomcat7-admin/manager/WEB-INF/web.xml    
 //Change these to a bit higher number. The GeoServer file size is just above 50mb  
 `<max-file-size>52428800</max-file-size>`  
 `<max-request-size>52428800</max-request-size>`  
