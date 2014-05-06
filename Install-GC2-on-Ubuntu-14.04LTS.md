@@ -23,7 +23,7 @@
 % apt-get install apache2-mpm-worker libapache2-mod-fastcgi libapache2-mod-python php5-fpm php5 postgis php5-pgsql php5-mapscript php5-curl python-mapscript gdal-bin python-paste python-flup python-imaging git php5-memcache memcached php5-gd python-boto php5-cli unzip postgresql-9.3-postgis-2.1 postgresql-contrib-9.3 python-software-properties rng-tools  
   
 // Activate Apache2 modules  
-% a2enmod rewrite headers expires include actions fastcgi alias cgi   
+% a2enmod rewrite headers expires include actions fastcgi alias cgid   
 
 // Setup PHP  
 % vi /etc/php5/fpm/php.ini  
@@ -46,7 +46,7 @@
 % vi /etc/apache2/sites-enabled/000-default.conf    
 //Delete all and add
 <pre>
-VirtualHost *:80&gt;
+&lt;VirtualHost *:80&gt;
    DocumentRoot /var/www/geocloud2/public
    &lt;FilesMatch &quot;.(ico|jpg|jpeg|png|gif|js|css|swf)$&quot;&gt;
         ExpiresDefault &quot;access plus 2 day&quot;
@@ -84,7 +84,7 @@ VirtualHost *:80&gt;
 % service apache2 restart  
 % service php5-fpm restart
   
-% vi /etc/postgresql/9.1/main/pg_hba.conf  
+% vi /etc/postgresql/9.3/main/pg_hba.conf  
 // Change section
 <pre>
 # Database administrative login by Unix domain socket  
@@ -156,7 +156,7 @@ http://[myserver]/install/dbs.php
    
 // Get and install Elasticsearch (Check which version is newest)  
 % wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.1.1.deb  
-% dpkg -i elasticsearch-1.0.1.deb  
+% dpkg -i elasticsearch-1.1.1.deb  
 % update-rc.d elasticsearch defaults 95 10  
 
 // Restart the services, so you are sure they are running  
