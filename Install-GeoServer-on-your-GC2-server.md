@@ -33,3 +33,5 @@ http://[your_server_address]:8080/manager/html
   
 // Call your newly installed GeoServer  
 http://[your_server_address]:8080/geoserver/web/  
+
+// Better remove the roles from /var/lib/tomcat7/conf/tomcat-users.xml agian, so nobody can login to the Tomcat admin page   
