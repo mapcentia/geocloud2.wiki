@@ -1,4 +1,4 @@
-// This is an step-by-step install howto for Ubuntu 12.04LTS. Vim (vi) commands can be changed to whatever editor you like.  
+// This is an step-by-step install howto for Ubuntu 14.04LTS. Vim (vi) commands can be changed to whatever editor you like.  
 // Lines starts with % are commands, which you run (without %).   
 // `Line or block` codes are what you add/change in configuration files.   
 
@@ -10,24 +10,11 @@
 
 // add  
 `set term=linux`  
-
-// Add sources to apt-get  
-% vi /etc/apt/sources.list
-
-// Add this line  
-`deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu precise main`
-
-// Change  
-`deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main`  
-// To  
-`deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ precise main multiverse`  
-  
-% apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 314DF160  
   
 % apt-get update  
   
 // Install packages  
-% apt-get install apache2-mpm-worker libapache2-mod-fastcgi libapache2-mod-python php5-fpm php5 postgis php5-pgsql php5-mapscript php5-curl python-mapscript gdal-bin python-paste python-flup python-imaging git php5-memcache memcached php5-gd python-boto php5-cli unzip postgresql-9.1-postgis-2.0 postgresql-contrib-9.1 php-apc python-software-properties rng-tools  
+% apt-get install apache2-mpm-worker libapache2-mod-fastcgi libapache2-mod-python php5-fpm php5 postgis php5-pgsql php5-mapscript php5-curl python-mapscript gdal-bin python-paste python-flup python-imaging git php5-memcache memcached php5-gd python-boto php5-cli unzip postgresql-9.3-postgis-2.1 postgresql-contrib-9.3 python-software-properties rng-tools  
   
 // Activate Apache2 modules  
 % a2enmod rewrite headers expires include actions fastcgi alias cgi   
@@ -36,16 +23,11 @@
 % vi /etc/php5/fpm/php.ini  
   
 // Add  
-`extension=php_mapscript.so`  
-`extension=apc.so`   
+`extension=php_mapscript.so`     
 
 // Clone GC2  
 % cd /var/www/  
-% git clone https://github.com/mapcentia/geocloud2.git  
-
-// Optional. APC page in web root  
-% cp /usr/share/doc/php-apc/apc.php.gz /var/www/geocloud2/public/  
-% gunzip /var/www/geocloud2/public/apc.php.gz  
+% git clone https://github.com/mapcentia/geocloud2.git   
   
 % vi /etc/php5/fpm/pool.d/www.conf  
 
@@ -55,26 +37,35 @@
 `listen = /tmp/php5-fpm.sock `  
 
 // Change the default virtual host.   
-% vi /etc/apache2/sites-enabled/000-default    
+% vi /etc/apache2/sites-enabled/000-default.conf    
 //Delete all and add
 <pre>
-&lt;VirtualHost *:80&gt;
+VirtualHost *:80&gt;
    DocumentRoot /var/www/geocloud2/public
    &lt;FilesMatch &quot;.(ico|jpg|jpeg|png|gif|js|css|swf)$&quot;&gt;
         ExpiresDefault &quot;access plus 2 day&quot;
    &lt;/FilesMatch&gt;
    FileETag none
+   &lt;Directory /&gt;
+        AllowOverride All
+        Require all granted
+   &lt;/Directory&gt;
+   &lt;Directory /var/www/geocloud2/public&gt;
+        AllowOverride All
+        Require all granted
+        Options -Indexes
+   &lt;/Directory&gt;
    &lt;IfModule mod_fastcgi.c&gt;
         AddHandler php5-fcgi .php
         Action php5-fcgi /php5-fcgi
         Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi
         FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000
    &lt;/IfModule&gt;
-   &lt;IfModule mod_python.c&gt;  
-        AddHandler python-program .py  
-        PythonHandler TileCache.Service  
-        PythonPath "['/var/www/geocloud2/public/cgi'] + sys.path"  
-   &lt;/IfModule&gt;  
+   &lt;IfModule mod_python.c&gt;
+        AddHandler python-program .py
+        PythonHandler TileCache.Service
+        PythonPath &quot;['/var/www/geocloud2/public/cgi'] + sys.path&quot;
+   &lt;/IfModule&gt;
 &lt;/VirtualHost&gt;
 </pre>
 
