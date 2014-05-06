@@ -10,6 +10,12 @@
 
 // add  
 `set term=linux`  
+
+// Check if the multiverse repository is enabled  
+% vi /etc/apt/sources.list  
+
+//Check this line   
+`deb http://eu-west-1.ec2.archive.ubuntu.com/ubuntu/ trusty main multiverse` 
   
 % apt-get update  
   
