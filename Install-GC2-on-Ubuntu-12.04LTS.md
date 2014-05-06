@@ -159,7 +159,7 @@ http://[myserver]/install/dbs.php
    
 // Get and install Elasticsearch (Check which version is newest)  
 % wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.1.1.deb  
-% dpkg -i elasticsearch-1.0.1.deb  
+% dpkg -i elasticsearch-1.1.1.deb  
 % update-rc.d elasticsearch defaults 95 10  
 
 // Restart the services, so you are sure they are running  
