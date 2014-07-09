@@ -33,7 +33,7 @@
 
 // Clone GC2  
 % cd /var/www/  
-% git clone https://github.com/mapcentia/geocloud2.git   
+% git clone http://github.com/mapcentia/geocloud2.git   
   
 % vi /etc/php5/fpm/pool.d/www.conf  
 
