@@ -41,7 +41,7 @@
 
 // Clone GC2  
 % cd /var/www/  
-% git clone https://github.com/mapcentia/geocloud2.git  
+% git clone http://github.com/mapcentia/geocloud2.git  
 
 // Optional. APC page in web root  
 % cp /usr/share/doc/php-apc/apc.php.gz /var/www/geocloud2/public/  
