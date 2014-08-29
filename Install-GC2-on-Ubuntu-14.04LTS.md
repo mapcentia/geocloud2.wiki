@@ -117,6 +117,7 @@ CREATE TABLE users
   pw character varying(255),
   email character varying(255),
   zone character varying,
+  parentdb varchar(255),
   created timestamp with time zone DEFAULT ('now'::text)::timestamp(0) with time zone 
 );
 </pre>
@@ -136,10 +137,8 @@ http://[myserver]/install/dbs.php
 `<900913>      +proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +no_defs <>`  
     
 //Install the software for static maps   
-% wget http://downloads.sourceforge.net/project/wkhtmltopdf/0.12.0/wkhtmltox-linux-amd64_0.12.0-03c001d.tar.xz   
-% tar -xJf wkhtmltox-linux-amd64_0.12.0-03c001d.tar.xz   
-% cp wkhtmltox/bin/* /usr/bin/    
-% apt-get install libssl0.9.8     
+% wget http://sourceforge.net/projects/wkhtmltopdf/files/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb  
+% dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
     
 // You can choose between two Java JDKs: Oracle JDK and OpenJDK  
 //OPTION 1: Oracle JDK *recommended*  
