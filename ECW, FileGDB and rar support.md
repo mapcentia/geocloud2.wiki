@@ -41,9 +41,9 @@ listen.group = www-data
     
 %cd libecwj2-3.3/  
   
-% patch-p0< ../libecwj2-3.3-NCSPhysicalMemorySize-Linux.patch  
+% patch -p0< ../libecwj2-3.3-NCSPhysicalMemorySize-Linux.patch  
   
-% patch-p1< ../libecwj2-3.3-wcharfix.patch  
+% patch -p1< ../libecwj2-3.3-wcharfix.patch  
   
 % ./configure  
 % make  
