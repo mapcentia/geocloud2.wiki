@@ -5,7 +5,7 @@ sudo vi /etc/php5/fpm/pool.d/www.conf
   
 // Uncomment  
 <pre>listen.owner = www-data  
-listen.group = www-data<pre> 
+listen.group = www-data</pre> 
 
 sudo service php5-fpm restart  
   
@@ -46,7 +46,7 @@ vi /etc/apt/sources.list
 deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu trusty main  
 deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main  
 deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main
-<pre>  
+</pre>  
   
 sudo apt-get update  
 sudo apt-get install gdal-bin libgdal-ecw-src  
