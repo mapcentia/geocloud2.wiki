@@ -2,7 +2,7 @@
 
 % sudo su  
   
-% sudo apt-get update  
+% apt-get update  
   
 % apt-get install php5-dev php-pear g++ build-essential   
   
