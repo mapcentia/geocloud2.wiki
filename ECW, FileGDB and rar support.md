@@ -3,7 +3,8 @@
 % sudo su  
 
 % apt-get install php5-dev php-pear g++ build-essential   
-// Keep the file /etc/php5/fpm/pool.d/www.conf when prompt 
+  
+// Keep the file /etc/php5/fpm/pool.d/www.conf when prompt   
 // VERY IMPORTANT! This will upgrade fpm-php and may leave php misconfigured.  So hurry up and edit /etc/php5/fpm/pool.d/www.conf  
   
 % vi /etc/php5/fpm/pool.d/www.conf
