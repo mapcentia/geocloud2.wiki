@@ -41,7 +41,7 @@ listen.group = www-data
   
 % wget http://trac.osgeo.org/gdal/raw-attachment/ticket/3366/libecwj2-3.3-NCSPhysicalMemorySize-Linux.patch  
     
-%cd libecwj2-3.3/  
+% cd libecwj2-3.3/  
   
 % patch -p0< ../libecwj2-3.3-NCSPhysicalMemorySize-Linux.patch  
   
