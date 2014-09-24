@@ -38,3 +38,21 @@ patch-p1< ../libecwj2-3.3-wcharfix.patch
 ./configure  
 make  
 sudo make install  
+  
+vi /etc/apt/sources.list  
+  
+// Add (raring is for libgdal-ecw-src)
+`deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu trusty main  
+deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main  
+deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main`  
+  
+sudo apt-get update  
+sudo apt-get install gdal-bin libgdal-ecw-src  
+sudo gdal-ecw-build /usr/local  
+sudo ldconfig  
+sudo mkdir /usr/lib/gdalplugins/1.11  
+sudo cp /usr/lib/gdalplugins/1.10/gdal_ECW_JP2ECW.so /usr/lib/gdalplugins/1.11  
+  
+// Check if ECW is supported  
+gdalinfo --formats | grep -i ecw  
+
