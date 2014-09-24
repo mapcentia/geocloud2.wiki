@@ -41,7 +41,7 @@ sudo make install
   
 vi /etc/apt/sources.list  
   
-// Add (raring is for libgdal-ecw-src)
+// Add (raring is for libgdal-ecw-src)  
 `deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu trusty main  
 deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main  
 deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main`  
