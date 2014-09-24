@@ -1,7 +1,9 @@
 // This guide for Ubuntu 14.04. It may work down to Raring  
 
 % sudo su  
-
+  
+% sudo apt-get update  
+  
 % apt-get install php5-dev php-pear g++ build-essential   
   
 // Keep the file /etc/php5/fpm/pool.d/www.conf when prompt   
