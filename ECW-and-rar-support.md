@@ -5,7 +5,7 @@ sudo vi /etc/php5/fpm/pool.d/www.conf
   
 // Uncomment  
 <pre>listen.owner = www-data  
-listen.group = www-data</pre> 
+listen.group = www-data</pre>  
 
 sudo service php5-fpm restart  
   
