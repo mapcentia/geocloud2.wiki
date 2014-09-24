@@ -13,7 +13,7 @@ sudo pecl install rar
   
 sudo vi /etc/php5/fpm/php.ini 
    
-// Add
+// Add  
 `extension=rar.so`  
   
 sudo service php5-fpm restart  
