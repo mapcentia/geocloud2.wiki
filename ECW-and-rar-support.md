@@ -4,8 +4,8 @@ sudo apt-get install php5-dev php-pear g++ build-essential
 sudo vi /etc/php5/fpm/pool.d/www.conf
   
 // Uncomment  
-listen.owner = www-data  
-listen.group = www-data 
+`listen.owner = www-data  
+listen.group = www-data` 
 
 sudo service php5-fpm restart  
   
@@ -14,7 +14,7 @@ sudo pecl install rar
 sudo vi /etc/php5/fpm/php.ini 
    
 // Add
-extension=rar.so  
+`extension=rar.so`  
   
 sudo service php5-fpm restart  
 
