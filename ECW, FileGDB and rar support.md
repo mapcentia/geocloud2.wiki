@@ -26,7 +26,7 @@ listen.group = www-data
   
 % service php5-fpm restart  
 
-// Get and compile libecwj
+// Get and compile libecwj  
 % wget http://mirror.ovh.net/gentoo-distfiles/distfiles/libecwj2-3.3-2006-09-06.zip 
    
 % unzip libecwj2-3.3-2006-09-06.zip  
