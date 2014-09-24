@@ -1,4 +1,4 @@
-// This guide for Ubuntu 14.04. It may work down to Raring  
+// This guide is for Ubuntu 14.04. It may work down to Raring  
 
 % sudo su  
   
