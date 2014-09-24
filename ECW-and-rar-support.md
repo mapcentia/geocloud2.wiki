@@ -58,6 +58,7 @@ sudo gdal-ecw-build /usr/local
 sudo ldconfig  
 sudo mkdir /usr/lib/gdalplugins/1.11  
 sudo cp /usr/lib/gdalplugins/1.10/gdal_ECW_JP2ECW.so /usr/lib/gdalplugins/1.11  
+sudo service php5-fpm restart  
   
 // Check if ECW is supported  
 gdalinfo --formats | grep -i ecw  
