@@ -50,6 +50,8 @@ deb http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main
 deb-src http://ppa.launchpad.net/ubuntugis/ubuntugis-unstable/ubuntu raring main
 </pre>  
   
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 314DF160  
+  
 sudo apt-get update  
 sudo apt-get install gdal-bin libgdal-ecw-src  
 sudo gdal-ecw-build /usr/local  
