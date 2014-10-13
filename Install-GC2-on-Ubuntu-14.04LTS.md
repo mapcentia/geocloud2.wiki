@@ -20,7 +20,7 @@
 % apt-get update  
   
 // Install packages  
-% apt-get install apache2-mpm-worker libapache2-mod-fastcgi libapache2-mod-python php5-fpm php5 postgis php5-pgsql php5-mapscript php5-curl python-mapscript gdal-bin python-paste python-flup python-imaging git php5-memcache memcached php5-gd python-boto php5-cli unzip postgresql-9.3-postgis-2.1 postgresql-contrib-9.3 python-software-properties rng-tools apache2-utils npm  
+% apt-get install apache2-mpm-worker libapache2-mod-fastcgi libapache2-mod-python php5-fpm php5 postgis php5-pgsql php5-mapscript php5-curl python-mapscript gdal-bin python-paste python-flup python-imaging git php5-memcache memcached php5-gd python-boto php5-cli unzip postgresql-9.3-postgis-2.1 postgresql-contrib-9.3 python-software-properties rng-tools apache2-utils    
   
 // Activate Apache2 modules  
 % a2enmod rewrite headers expires include actions fastcgi alias cgid   
@@ -175,6 +175,7 @@ Require user username</pre>
 
 // OPTIONAL. Install NodeJS and Grunt  
   
+% apt-get install npm  
 % npm install -g grunt-cli  
 % ln -s /usr/bin/nodejs /usr/bin/node  
 % cd /var/www/geocloud2   
