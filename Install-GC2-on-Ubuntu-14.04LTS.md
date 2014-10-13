@@ -35,12 +35,10 @@
 % cd /var/www/  
 % git clone http://github.com/mapcentia/geocloud2.git   
   
-% vi /etc/php5/fpm/pool.d/www.conf  
-
-// Delete line  
-`listen = 127.0.0.1:9000 `  
-// Add line  
-`listen = /tmp/php5-fpm.sock `  
+% vi /etc/php5/fpm/pool.d/www.conf
+// Make sure that these two lines are not comment out
+<pre>listen.owner = www-data    
+listen.group = www-data<pre>  
 
 // Change the default virtual host.   
 % vi /etc/apache2/sites-enabled/000-default.conf    
@@ -65,7 +63,7 @@
         AddHandler php5-fcgi .php
         Action php5-fcgi /php5-fcgi
         Alias /php5-fcgi /usr/lib/cgi-bin/php5-fcgi
-        FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /tmp/php5-fpm.sock -pass-header Authorization -idle-timeout 10000
+        FastCgiExternalServer /usr/lib/cgi-bin/php5-fcgi -socket /var/run/php5-fpm.sock -pass-header Authorization -idle-timeout 10000
    &lt;/IfModule&gt;
    &lt;IfModule mod_python.c&gt;
         AddHandler python-program .py
