@@ -176,5 +176,6 @@ Require user username</pre>
 // Grunt  
 // Install Grunt  
 % npm install -g grunt-cli  
+% ln -s /usr/bin/nodejs /usr/bin/node  
 % cd /var/www/geocloud2   
 % npm install  
