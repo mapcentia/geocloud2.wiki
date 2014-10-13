@@ -38,7 +38,7 @@
 % vi /etc/php5/fpm/pool.d/www.conf
 // Make sure that these two lines are not comment out
 <pre>listen.owner = www-data    
-listen.group = www-data<pre>  
+listen.group = www-data</pre>  
 
 // Change the default virtual host.   
 % vi /etc/apache2/sites-enabled/000-default.conf    
