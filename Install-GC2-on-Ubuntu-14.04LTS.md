@@ -179,6 +179,7 @@ Require user username</pre>
 % ln -s /usr/bin/nodejs /usr/bin/node  
 % cd /var/www/geocloud2   
 % npm install  
+  
 // If you're runing a production server you can process the HTML, so combined and minified CSS and JavaScript are loaded instead of the development versions.  
   
 % cd /var/www/geocloud2  
