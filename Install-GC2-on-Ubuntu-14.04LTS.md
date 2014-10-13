@@ -35,7 +35,7 @@
 % cd /var/www/  
 % git clone http://github.com/mapcentia/geocloud2.git   
   
-% vi /etc/php5/fpm/pool.d/www.conf
+% vi /etc/php5/fpm/pool.d/www.conf  
 // Make sure that these two lines are not comment out
 <pre>listen.owner = www-data    
 listen.group = www-data</pre>  
