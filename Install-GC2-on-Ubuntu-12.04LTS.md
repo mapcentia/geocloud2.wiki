@@ -1,6 +1,3 @@
-`asasas       
-adsdsd`
-
 // This is an step-by-step install howto for Ubuntu 12.04LTS. Vim (vi) commands can be changed to whatever editor you like.  
 // Lines starts with % are commands, which you run (without %).   
 // `Line or block` codes are what you add/change in configuration files.   
