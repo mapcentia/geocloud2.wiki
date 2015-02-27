@@ -124,6 +124,7 @@ CREATE TABLE users
 % chown www-data:www-data /var/www/geocloud2/app/tmp/   
 % chown www-data:www-data /var/www/geocloud2/app/wms/mapfiles/  
 % chown www-data:www-data /var/www/geocloud2/app/wms/cfgfiles/  
+% chown www-data:www-data /var/www/geocloud2/public/logs  
 
 // Call this URL in your browser  
 http://[myserver]/install/dbs.php  
