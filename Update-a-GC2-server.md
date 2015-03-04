@@ -1,4 +1,4 @@
-GC2 uses Grunt to automatically update source and database migration.  
+GC2 uses Grunt to automatically update source and do database migration.  
 
 Just run these commands:  
 
