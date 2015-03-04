@@ -23,4 +23,5 @@ Change directory
   
 Update source from Git  
 `sudo git reset --hard && git pull && npm install`  
-
+  
+And you are ready to use Grunt.
