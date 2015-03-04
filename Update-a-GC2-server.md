@@ -2,7 +2,7 @@ GC2 uses Grunt to automatically update source and do database migration.
 
 Just run these commands:  
 
-Change dir  
+Change directory  
 `cd /var/www/geocloud2/`  
     
 Update and process source files   
@@ -18,7 +18,7 @@ Install Nodejs and Grunt
 `sudo npm install -g grunt-cli`  
 `sudo ln -s /usr/bin/nodejs /usr/bin/node`  
   
-Make sure you are at the GC2 folder root  
+Change directory  
 `cd /var/www/geocloud2/`  
   
 Update source from Git  
