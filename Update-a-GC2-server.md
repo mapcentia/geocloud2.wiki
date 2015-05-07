@@ -22,6 +22,6 @@ Change directory
 `cd /var/www/geocloud2/`  
   
 Update source from Git  
-`sudo git reset --hard && git pull && npm install`  
+`sudo git reset --hard && sudo git pull && sudo npm install`  
   
 And you are ready to use Grunt.
