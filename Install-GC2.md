@@ -6,11 +6,10 @@ It is easiest to run GC2 using [Docker](https://docs.docker.com/linux/step_one/)
     wget -O update.sh - https://raw.githubusercontent.com/mapcentia/dockerfiles/master/scripts/update.sh
     wget -O migrate.sh - https://raw.githubusercontent.com/mapcentia/dockerfiles/master/scripts/migrate.sh
 
-    # Run the install script.
+Run the install script.   
     bash install.sh
 
-    # Run the start script. The start script runs in the foreground and exits if a container stops.
-You can let a process manager like Systemd run the script. Use the "-d true" flag if you want the script to exit right away without checking containers. 
+Run the start script. The start script runs in the foreground and exits if a container stops. You can let a process manager like Systemd run the script. Use the "-d true" flag if you want the script to exit right away without checking containers.    
     bash start.sh
 
     # Update GC2 source code with latest
