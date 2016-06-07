@@ -18,6 +18,6 @@ Update GC2 source code with latest
 
     bash update.sh
 
-Run database migrations   
+Run database migrations. Its not always necessary to migrate after an update, but its best to run the script to be sure.     
 
     bash migrate.sh  
