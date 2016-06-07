@@ -14,7 +14,7 @@ Run the start script. The start script runs in the foreground and exits if a con
    
     bash start.sh
 
-Update GC2 source code with latest   
+Update GC2 source code with latest. The script will pull from Git and process html and JavaScript for production use.   
 
     bash update.sh
 
