@@ -9,7 +9,7 @@ It is easiest to run GC2 using [Docker](https://docs.docker.com/linux/step_one/)
     # Run the install script.
     bash install.sh
 
-    # Run the start script.
+    # Run the start script. The start script runs in the foreground and exits if a container stops. You can let a process manager like Systemd run the script. Use the "-d true" flag if you want the script to exit right away without checking containers. 
     bash start.sh
 
     # Update GC2 source code with latest
