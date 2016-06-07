@@ -14,8 +14,10 @@ Run the start script. The start script runs in the foreground and exits if a con
    
     bash start.sh
 
-    # Update GC2 source code with latest
+Update GC2 source code with latest   
+
     bash update.sh
 
-    # Run database migrations
+Run database migrations   
+
     bash migrate.sh  
