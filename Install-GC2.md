@@ -13,6 +13,7 @@ Run the install script.
 Run the start script. The start script runs in the foreground and exits if a container stops. You can let a process manager like Systemd run the script. Use the "-d true" flag if you want the script to exit right away without checking containers (daemonize). 
    
     bash start.sh  
+or
 
     bash start.sh -d true  
 
