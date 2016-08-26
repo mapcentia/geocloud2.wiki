@@ -1,6 +1,7 @@
 It is easiest to run GC2 using [Docker](https://docs.docker.com/linux/step_one/). After Docker is up and running, fetch the install, start, update and migrate scripts and run them.
 
-    # Get the scripts
+Get the scripts.
+
     curl https://raw.githubusercontent.com/mapcentia/dockerfiles/master/scripts/get.sh | bash
 
 Run the install script.   
