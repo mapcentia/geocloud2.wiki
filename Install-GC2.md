@@ -1,5 +1,11 @@
 It is easiest to run GC2 using [Docker](https://docs.docker.com/linux/step_one/). After Docker is up and running, fetch the install, start, update and migrate scripts and run them.
 
+First you need to build the gc2core image on your server:
+
+   git clone https://github.com/mapcentia/dockerfiles.git
+   docker build -t mapcentia/gc2core:gdal dockerfiles/gc2core/gdal/.
+   docker build -t mapcentia/gc2core dockerfiles/gc2core/php7/.
+
 Get the scripts.
 
     curl https://raw.githubusercontent.com/mapcentia/dockerfiles/master/scripts/get.sh | bash
