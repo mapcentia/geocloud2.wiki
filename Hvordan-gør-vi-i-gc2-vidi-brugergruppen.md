@@ -1,0 +1,1 @@
+Dokument der beskriver noget om hvordan tingene skal gøres i GC2/vidi brugergruppen
